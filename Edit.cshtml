@@ -1,0 +1,71 @@
+@model GymSystem.ViewModels.Trainer.UpdateTrainerViewModel
+@{
+    ViewData["Title"] = "Edit trainer";
+}
+<div class="page-head">
+    <div>
+        <h1 class="page-title">Edit trainer</h1>
+        <p class="page-sub">Update details for <strong>@Model.Name</strong>. The name can't be changed.</p>
+    </div>
+</div>
+
+<form asp-action="Edit" method="post" class="card-r form-card">
+    <input type="hidden" asp-for="Name" />
+
+    <div class="form-section">
+        <h2 class="section-title">Contact &amp; specialty</h2>
+        <p class="section-sub">Email and phone must be unique.</p>
+        <div class="form-grid">
+            <div class="field">
+                <label asp-for="Email"></label>
+                <input asp-for="Email" class="input-r" />
+                <span asp-validation-for="Email"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Phone"></label>
+                <input asp-for="Phone" class="input-r" />
+                <span asp-validation-for="Phone"></span>
+            </div>
+            <div class="field full">
+                <label asp-for="Specialty"></label>
+                <select asp-for="Specialty" asp-items="Html.GetEnumSelectList<GymSystem.Entities.Specialty>()" class="input-r">
+                    <option value="">Choose a specialty</option>
+                </select>
+                <span asp-validation-for="Specialty"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-section">
+        <h2 class="section-title">Address</h2>
+        <p class="section-sub">Letters, numbers and spaces only.</p>
+        <div class="form-grid" style="grid-template-columns:repeat(3,1fr)">
+            <div class="field">
+                <label asp-for="BuildingNumber"></label>
+                <input asp-for="BuildingNumber" type="number" min="1" max="9999" class="input-r" />
+                <span asp-validation-for="BuildingNumber"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Street"></label>
+                <input asp-for="Street" class="input-r" />
+                <span asp-validation-for="Street"></span>
+            </div>
+            <div class="field">
+                <label asp-for="City"></label>
+                <input asp-for="City" class="input-r" />
+                <span asp-validation-for="City"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <a class="btn-r btn-ghost-r" asp-action="Index">Cancel</a>
+        <button type="submit" class="btn-r btn-primary-r"><i class="bi bi-check2"></i> Save changes</button>
+    </div>
+    <div asp-validation-summary="ModelOnly"></div>
+</form>
+
+@section JSValidation{
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"></script>
+}
